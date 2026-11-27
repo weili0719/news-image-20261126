@@ -12,40 +12,68 @@ sums up the day's world news; the 50 highest-ranked entries share $100.
 
 ## The image
 
-`entry.jpg` is a single square front page (1024x1024 JPEG, 416,427
-bytes) drawn entirely in code — "THE WORLD IN ONE DAY", Thursday
-26 November 2026, 48 stories across nine regions, all from that day:
+`entry.png` (also `entry.jpg`, same render) is a single square front
+page (1024x1024, 244,736 bytes PNG) drawn entirely in code —
+"THE WORLD IN ONE DAY", Thursday 26 November 2026, **54 stories
+across nine regions**, all from that day:
 
-- A stat strip (900k US customers without power; 14 economies in the
-  US tariff plan; €45bn EU aid proposed for Ukraine; 12,000+ Ebola
-  cases in DR Congo; 16 dead in the Bogor mine flood; $237.5bn
-  Venezuela's stated debt), a region colour bar, and a UTC timeline
-  of the day.
-- 13 pictured stories with small code-drawn illustrations, a place
-  kicker, a verification tag (OFFICIAL / CONFIRMED / REPORTED / CLAIM)
-  and sources: the US tariff plan for 14 economies, Russian missiles
-  on Kyiv and grain ships, Israeli strikes in Gaza, the Kuwait drone
-  attack killing two Italians, the Hormuz tanker incident, Congo's
-  Ebola outbreak passing 12,000 cases, the EU summit with no budget
-  deal, the Bank of Korea's rate hike to 3.25%, Kim's tactical-nukes
-  call, the Bangkok refinery blast, the Bogor mine flood, Nvidia
-  halting AI-server shipments to four Southeast Asian nations, and
-  the Argentine Senate move boosting Milei.
-- A dotted world map with numbered pins for the 13 pictured stories,
-  a list of 35 more stories (48 in total), a DATE CHECK line and a
-  sources line. The picture is rendered by `compose_day3.py`
-  (PIL, system fonts); no AI image generation is used, so every word
-  and number is exact.
+- A big serif masthead with a storm-led kicker; a stat strip (~1m US
+  customers without power; 2 Italians killed in Kuwait; 12,021 Ebola
+  cases in DR Congo; €1.78tn EU budget compromise; 3.25% Bank of
+  Korea rate; 14 partners in the US tariff plan); a region colour
+  bar (Europe 13, Middle East 6, Africa 10, N America 7, S & SE Asia
+  8, Latin America 3, East Asia 3, Oceania 3, World & Space 1); and a
+  10-event UTC timeline of the day.
+- **Three large hero illustrations** (new for round 4, far more
+  detailed than round 3): the Thanksgiving storm over New York
+  (rainy skyline, lit windows, red Macy's balloon, leaning utility
+  pole, ~1M WITHOUT POWER); the Kuwait drone attack (radar dish,
+  drone, explosion, Kuwait flag); the EU summit (circle of stars,
+  midnight clock, 12+ HOURS, NO DEAL).
+- 10 more pictured stories with compact code-drawn illustrations, a
+  place kicker, a verification tag (OFFICIAL / CONFIRMED / REPORTED /
+  CLAIM) and sources: the US tariff backlash, Russian missiles on
+  Kyiv, Congo's Ebola outbreak, Kim's tactical-nukes call, the Bank
+  of Korea hike, Israeli strikes in Gaza, the Bangkok refinery blast,
+  the Bogor mine flood, the Giza tanker fire, and the Flinders Island
+  bushfire.
+- A **larger dotted world map** (left 40% of the lower half) with
+  numbered pins for the 13 pictured stories, coloured by region, and
+  a two-column list of **41 more stories** in the same size type as
+  round 3.
+- A DATE CHECK that names each carry-over explicitly (US tariff plan
+  proposed Wed 25 Nov — Thu was the backlash; Macy's postponement
+  announced Wed 25 Nov evening; Giza tanker crashed Wed 25 Nov
+  evening — Thu brought the toll of 31 and the driver's detention;
+  Tai Po fire was 26 Nov 2025 — Thu was its first anniversary;
+  Costa's €1.78tn plan tabled 21 Nov), a HOW SURE legend, and a
+  sources line. No AI image generation is used, so every word and
+  number is exact.
+
+## What changed in round 4
+
+Round 3 (48 stories) ranked 11,009 / 25,527; the top entry wins with
+41 stories and three big detailed pictures, so round 4 is a rebuild,
+not a tweak: a brand-new layout and a brand-new `main.py` written
+from scratch (new structure, function names and scenes), 54 stories
+(13 pictured + 41 more), three large hero panels instead of one
+row of small ones, a bigger map, bigger headlines, and a DATE CHECK
+that names every carry-over by date instead of one vague sentence.
+All facts were re-verified fresh against live reporting on 27 Nov
+2026 (Reuters, AP, Al Jazeera, Yonhap, SCMP, Euronews, DW, BOK,
+KCNA, USTR, PowerOutage.us and others).
 
 ## The program
 
-`main.py` (Python 3.13, standard library only, no network) copies
-`entry.jpg` to `/output/entry.png`, the simplest program the bounty
-describes. It is deterministic: every run writes the same bytes.
+`main.py` (Python 3 + Pillow, standard library otherwise, no network,
+no clock, no randomness) renders the front page. Run it from the
+repository root:
 
 ```sh
 python3 main.py
 ```
+
+It writes `/output/entry.png` and `./entry.png`.
 
 ## Local test
 
@@ -56,11 +84,12 @@ python3 main.py && sha256sum /output/entry.png
 python3 main.py && sha256sum /output/entry.png
 ```
 
-Both runs must produce the same SHA-256 and a 1024x1024 image of
-416,427 bytes. Verified locally on 2026-11-27 (round-3 rebuild):
-both runs wrote `/output/entry.png` with SHA-256
-`51f3aecb639e8bf4a135b16c4ceb330097c9e638d19c54650aefd557f6e51390`,
-JPEG, 1024x1024, 416,427 bytes.
+Both runs must produce the same SHA-256 and a 1024x1024 image.
+Verified locally on 2026-11-27 (round 4): both runs wrote
+`/output/entry.png` with SHA-256
+`aaa086b546ed2b1f3127ceca434f646f4fad149f940611db0469333f4a7a2c84`,
+PNG, 1024x1024, 244,736 bytes. The image was visually inspected:
+no overlapping, truncated or out-of-frame text.
 
 ## Licence
 
