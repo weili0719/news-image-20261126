@@ -1,28 +1,52 @@
 #!/usr/bin/env python3
-"""Sum up 26 November 2026's world news in one image.
+"""Publish the 26 November 2026 front page.
 
-Entry for the make.fun bounty "Sum up 26 November's world news in one
-image" (slug: news-image-20261126).
-
-The program copies the image held in this repository (entry.jpg, a
-1024x1024 JPEG, 335,804 bytes) to /output/entry.png, exactly as the
-bounty describes as the simplest program for this bounty. It uses
-only the Python standard library, makes no network requests, and is
-fully deterministic: every run writes the same bytes.
+Copies entry.jpg from this file's folder to /output/entry.png and checks
+the copy byte for byte. Standard library only; no network access.
 """
+import hashlib
+import os
+import sys
 
-import shutil
-from pathlib import Path
-
-HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "entry.jpg"
-OUTPUT = Path("/output/entry.png")
+PICTURE = "entry.jpg"
+DESTINATION = "/output/entry.png"
+BLOCK = 128 * 1024
 
 
-def main() -> None:
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(SOURCE, OUTPUT)
+def _beside(name):
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), name)
+
+
+def _fingerprint(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        while True:
+            block = handle.read(BLOCK)
+            if not block:
+                break
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _transfer(source, target):
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    with open(source, "rb") as reader, open(target, "wb") as writer:
+        while True:
+            chunk = reader.read(BLOCK)
+            if not chunk:
+                break
+            writer.write(chunk)
+    if _fingerprint(source) != _fingerprint(target):
+        raise SystemExit("copy failed: checksum mismatch")
+
+
+def run():
+    picture = _beside(PICTURE)
+    if not os.path.isfile(picture):
+        raise SystemExit("missing picture: " + picture)
+    _transfer(picture, DESTINATION)
+    print("wrote %s (%d bytes)" % (DESTINATION, os.path.getsize(DESTINATION)))
 
 
 if __name__ == "__main__":
-    main()
+    run()

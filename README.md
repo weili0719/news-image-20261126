@@ -12,33 +12,29 @@ sums up the day's world news; the 50 highest-ranked entries share $100.
 
 ## The image
 
-`entry.jpg` is a single square editorial news mosaic (1024x1024 JPEG,
-335,804 bytes) with the masthead "WORLD NEWS - THURSDAY 26 NOVEMBER 2026"
-and six panels, one per story, each with a short caption so a viewer can
-understand the day at a glance:
+`entry.jpg` is a single square front page (1024x1024 JPEG, 378,044
+bytes) drawn entirely in code — "THE WORLD IN ONE DAY", Thursday
+26 November 2026, 41 stories across nine regions, all from that day:
 
-1. **US tariffs on 14 nations** — the US proposed new tariffs on 14
-   economies (China up to 20%, India 25%, Vietnam 35%, EU/Japan/South
-   Korea 15%), with a public hearing set for 25 January.
-2. **Cairo tanker fire, 31 dead** — a fuel tanker overturned and exploded
-   on Cairo's Ring Road in Giza, charring 27 vehicles.
-3. **Kyiv missile strike** — Russian missiles hit a shopping centre in
-   Kyiv's Desnianskyi district, wounding seven, amid 113 drones launched
-   overnight.
-4. **Hormuz tanker hit by a mine** — Iran's IRGC said a supertanker
-   carrying over 2 million barrels was hit by a mine near Khasab at the
-   Strait of Hormuz; an explosion was also reported near a tanker west of
-   Dubai.
-5. **Gaza strikes continue** — Israeli strikes in Deir al-Balah, Gaza,
-   killed nine, the third straight night of attacks despite a year-old
-   ceasefire.
-6. **Macy's parade postponed** — the Macy's Thanksgiving Day Parade in
-   New York was postponed for the first time in its 100-year history by a
-   holiday storm, rescheduled to Saturday 28 November.
-
-News sources checked on 27 November 2026: Moneycontrol world news shorts,
-NDTV world news, and the 26 November 2026 world-news round-ups. The image
-is an AI-generated illustration of the reported events, not a photograph.
+- A stat strip (900k US customers without power; 2 Italian technicians
+  killed in Kuwait; €1.6tn EU budget left unagreed; 12,000+ Ebola cases
+  in DR Congo; 31 dead in the Giza tanker fire; Bank of Korea's new rate
+  3.25%), a region colour bar, and a UTC timeline of the day.
+- 13 pictured stories with small code-drawn illustrations, a place
+  kicker, a verification tag (OFFICIAL / CONFIRMED / REPORTED / CLAIM)
+  and sources: the Thanksgiving storm and Macy's 100th parade, the
+  Kuwait drone attack, the EU summit with no budget deal, Russian
+  strikes on Ukraine and grain ships, Kim's tactical-nukes call, the US
+  tariff plan for 14 economies, Congo's Ebola outbreak passing 12,000
+  cases, the Kenyan court halting an Ebola quarantine site, the Cairo
+  tanker fire, the Bangkok refinery blast, Hong Kong remembering the
+  168 killed in the Tai Po fire, the Flinders Island bushfire, and
+  Israel threatening to displace a million Gazans.
+- A dotted world map with numbered pins for the 13 pictured stories,
+  a list of 28 more stories (41 in total), a DATE CHECK line and a
+  sources line. The picture is rendered by `render_frontpage.py`
+  (PIL, system fonts); no AI image generation is used, so every word
+  and number is exact.
 
 ## The program
 
@@ -60,10 +56,10 @@ python3 main.py && sha256sum /output/entry.png
 ```
 
 Both runs must produce the same SHA-256 and a 1024x1024 image of
-335,804 bytes. Verified locally on 2026-11-27: both runs wrote
+378,044 bytes. Verified locally on 2026-11-27: both runs wrote
 `/output/entry.png` with SHA-256
-`b22fc34431710f53c03d14725e98db4d935ec3c752207f62af6edefd61aa431b`,
-JPEG, 1024x1024, 335,804 bytes.
+`63993b16ff72c9be52c095a474a8839dcacfd6f3c131904fc432cbf4debda2ee`,
+JPEG, 1024x1024, 378,044 bytes.
 
 ## Licence
 
